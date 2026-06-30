@@ -29,7 +29,7 @@ export default function ProfileScreen({ navigation }) {
 
   return (
     <SafeAreaView style={globalStyles.safeArea}>
-      <StatusBar style="dark" />
+      <StatusBar style="light" />
       <FlatList
         data={posts}
         keyExtractor={(item) => item.id}
@@ -79,7 +79,7 @@ export default function ProfileScreen({ navigation }) {
 
 const styles = StyleSheet.create({
   content: {
-    backgroundColor: colors.background,
+    backgroundColor: colors.bgDark,
     paddingBottom: 24,
   },
   profileHeader: {
@@ -93,6 +93,8 @@ const styles = StyleSheet.create({
     width: 88,
     height: 88,
     borderRadius: 44,
+    borderWidth: 3,
+    borderColor: colors.accentPink,
   },
   statsRow: {
     flex: 1,
@@ -110,7 +112,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   statLabel: {
-    color: colors.textPrimary,
+    color: colors.textSecondary,
     fontSize: 12,
     marginTop: 2,
   },
@@ -125,18 +127,18 @@ const styles = StyleSheet.create({
     marginBottom: 3,
   },
   bio: {
-    color: colors.textPrimary,
+    color: colors.textSecondary,
     fontSize: 14,
     lineHeight: 20,
     marginBottom: 12,
   },
   editButton: {
     borderWidth: 1,
-    borderColor: colors.border,
+    borderColor: colors.borderDark,
     borderRadius: 8,
     paddingVertical: 8,
     alignItems: 'center',
-    backgroundColor: colors.buttonGray,
+    backgroundColor: colors.bgCard,
   },
   editButtonText: {
     color: colors.textPrimary,
@@ -145,9 +147,9 @@ const styles = StyleSheet.create({
   },
   gridTabs: {
     borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: colors.border,
+    borderTopColor: colors.borderDark,
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: colors.border,
+    borderBottomColor: colors.borderDark,
     paddingVertical: 11,
     alignItems: 'center',
   },

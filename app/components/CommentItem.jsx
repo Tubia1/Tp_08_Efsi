@@ -15,7 +15,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'flex-start',
     gap: 6,
-    paddingVertical: 4,
+    paddingVertical: 7,
   },
   username: {
     color: colors.textPrimary,
@@ -24,7 +24,7 @@ const styles = StyleSheet.create({
   },
   text: {
     flex: 1,
-    color: colors.textPrimary,
+    color: colors.textSecondary,
     fontSize: 14,
     lineHeight: 19,
   },

@@ -16,11 +16,14 @@ function InstagramHeader() {
     <View style={styles.header}>
       <Text style={styles.logo}>Catstagram</Text>
       <View style={styles.headerActions}>
-        <Pressable hitSlop={8}>
-          <Ionicons name="heart-outline" size={25} color={colors.black} />
+        <Pressable style={styles.newPostButton} hitSlop={8}>
+          <Text style={styles.newPostText}>New Post</Text>
         </Pressable>
         <Pressable hitSlop={8}>
-          <Feather name="send" size={23} color={colors.black} />
+          <Ionicons name="heart-outline" size={25} color={colors.white} />
+        </Pressable>
+        <Pressable hitSlop={8}>
+          <Feather name="send" size={23} color={colors.white} />
         </Pressable>
       </View>
     </View>
@@ -31,7 +34,7 @@ function ProfileHeader() {
   return (
     <View style={styles.profileHeader}>
       <Text style={styles.profileTitle}>michi.studio</Text>
-      <Ionicons name="menu-outline" size={28} color={colors.black} />
+      <Ionicons name="menu-outline" size={28} color={colors.white} />
     </View>
   );
 }
@@ -41,7 +44,7 @@ function MainTabs() {
     <Tab.Navigator
       screenOptions={({ route }) => ({
         tabBarShowLabel: false,
-        tabBarActiveTintColor: colors.black,
+        tabBarActiveTintColor: colors.accentPink,
         tabBarInactiveTintColor: colors.textSecondary,
         tabBarStyle: styles.tabBar,
         headerShadowVisible: true,
@@ -102,7 +105,7 @@ export default function AppNavigator() {
 
 const styles = StyleSheet.create({
   nativeHeader: {
-    backgroundColor: colors.background,
+    backgroundColor: colors.bgDark,
   },
   header: {
     width: '100%',
@@ -111,7 +114,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   logo: {
-    color: colors.black,
+    color: colors.white,
     fontSize: 27,
     fontWeight: '700',
     letterSpacing: 0,
@@ -121,6 +124,17 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 18,
     paddingRight: 6,
+  },
+  newPostButton: {
+    backgroundColor: colors.accentPink,
+    borderRadius: 16,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+  },
+  newPostText: {
+    color: colors.white,
+    fontSize: 12,
+    fontWeight: '700',
   },
   profileHeader: {
     width: '100%',
@@ -134,8 +148,8 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   tabBar: {
-    backgroundColor: colors.background,
-    borderTopColor: colors.border,
+    backgroundColor: colors.bgDark,
+    borderTopColor: colors.borderDark,
     height: 58,
     paddingTop: 6,
   },
@@ -146,7 +160,7 @@ const styles = StyleSheet.create({
   },
   tabAvatarActive: {
     borderWidth: 2,
-    borderColor: colors.black,
+    borderColor: colors.accentPink,
   },
   stackTitle: {
     color: colors.textPrimary,

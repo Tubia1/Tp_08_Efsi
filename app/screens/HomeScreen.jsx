@@ -28,9 +28,9 @@ export default function HomeScreen({ navigation }) {
   if (loading) {
     return (
       <SafeAreaView style={globalStyles.safeArea}>
-        <StatusBar style="dark" />
+        <StatusBar style="light" />
         <View style={globalStyles.centered}>
-          <ActivityIndicator size="large" color={colors.textPrimary} />
+          <ActivityIndicator size="large" color={colors.accentPink} />
           <Text style={styles.loadingText}>Cargando feed...</Text>
         </View>
       </SafeAreaView>
@@ -39,12 +39,18 @@ export default function HomeScreen({ navigation }) {
 
   return (
     <SafeAreaView style={globalStyles.safeArea}>
-      <StatusBar style="dark" />
+      <StatusBar style="light" />
       <FlatList
         data={posts}
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => <FeedPost post={item} onOpenPost={openPost} />}
-        ListHeaderComponent={<StoriesList />}
+        ListHeaderComponent={
+          <View>
+            <Text style={styles.sectionTitle}>STORIES</Text>
+            <StoriesList />
+            <Text style={styles.sectionTitle}>TRENDING</Text>
+          </View>
+        }
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.listContent}
       />
@@ -54,7 +60,16 @@ export default function HomeScreen({ navigation }) {
 
 const styles = StyleSheet.create({
   listContent: {
-    backgroundColor: colors.background,
+    backgroundColor: colors.bgDark,
+    paddingBottom: 18,
+  },
+  sectionTitle: {
+    color: colors.textPrimary,
+    fontSize: 20,
+    fontWeight: '700',
+    paddingHorizontal: 16,
+    paddingTop: 18,
+    paddingBottom: 10,
   },
   loadingText: {
     marginTop: 12,

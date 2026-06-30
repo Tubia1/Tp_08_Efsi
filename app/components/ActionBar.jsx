@@ -10,18 +10,18 @@ export default function ActionBar({ liked, onLike, onComment, onShare }) {
           <Ionicons
             name={liked ? 'heart' : 'heart-outline'}
             size={28}
-            color={liked ? colors.likeRed : colors.black}
+            color={liked ? colors.danger : colors.white}
           />
         </Pressable>
         <Pressable onPress={onComment} style={styles.button} hitSlop={8}>
-          <Ionicons name="chatbubble-outline" size={26} color={colors.black} />
+          <Ionicons name="chatbubble-outline" size={26} color={colors.white} />
         </Pressable>
         <Pressable onPress={onShare} style={styles.button} hitSlop={8}>
-          <Feather name="send" size={24} color={colors.black} />
+          <Feather name="send" size={24} color={colors.white} />
         </Pressable>
       </View>
       <Pressable style={styles.button} hitSlop={8}>
-        <Ionicons name="bookmark-outline" size={26} color={colors.black} />
+        <Ionicons name="bookmark-outline" size={26} color={colors.white} />
       </Pressable>
     </View>
   );

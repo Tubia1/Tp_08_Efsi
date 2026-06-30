@@ -4,7 +4,7 @@ import colors from './colors';
 const globalStyles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: colors.background,
+    backgroundColor: colors.bgDark,
   },
   centered: {
     flex: 1,

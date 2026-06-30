@@ -12,11 +12,12 @@ export default function ProfileGridItem({ post, size, onPress }) {
 const styles = StyleSheet.create({
   container: {
     padding: 1,
+    backgroundColor: colors.bgDark,
   },
   image: {
     width: '100%',
     height: '100%',
     resizeMode: 'cover',
-    backgroundColor: colors.lightGray,
+    backgroundColor: colors.borderDark,
   },
 });

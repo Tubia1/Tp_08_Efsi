@@ -1,19 +1,23 @@
-const colors = {
-  background: '#FFFFFF',
-  surface: '#FFFFFF',
+export const colors = {
+  bgDark: '#0e101f',
+  bgCard: '#1a1c2d',
+
+  textPrimary: '#ffffff',
+  textSecondary: '#a0a0a0',
+
+  accentPink: '#d92662',
+  accentBlue: '#1e88e5',
+
+  borderDark: '#272943',
+  inputBg: '#1a1c2d',
+
+  storyPink: '#d92662',
+  storyPurple: '#6c3cff',
+  storyOrange: '#ff7a45',
+
+  white: '#ffffff',
   black: '#000000',
-  textPrimary: '#262626',
-  textSecondary: '#8E8E8E',
-  border: '#DBDBDB',
-  lightBorder: '#EFEFEF',
-  instagramBlue: '#0095F6',
-  likeRed: '#ED4956',
-  lightGray: '#FAFAFA',
-  buttonGray: '#EFEFEF',
-  gradientPurple: '#833AB4',
-  gradientPink: '#E1306C',
-  gradientOrange: '#F77737',
-  gradientYellow: '#FCAF45',
+  danger: '#ff3040',
 };
 
 export default colors;

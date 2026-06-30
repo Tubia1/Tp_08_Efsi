@@ -28,11 +28,21 @@ function buildPost(cat, index) {
     location: user.location,
     likes: 180 + index * 37,
     caption: captions[index % captions.length],
-    comments: mockComments.map((comment, commentIndex) => ({
-      ...comment,
-      id: `${cat.id ?? index}-${commentIndex}`,
-    })),
+    comments: buildComments(cat.id ?? index),
   };
+}
+
+function buildComments(postId) {
+  const comments = [];
+
+  mockComments.forEach((comment, commentIndex) => {
+    comments.push({
+      ...comment,
+      id: `${postId}-${commentIndex}`,
+    });
+  });
+
+  return comments;
 }
 
 export async function fetchCatPosts(limit = 12) {
@@ -44,8 +54,20 @@ export async function fetchCatPosts(limit = 12) {
       },
     });
 
-    return response.data.map(buildPost);
+    const posts = [];
+
+    response.data.forEach((cat, index) => {
+      posts.push(buildPost(cat, index));
+    });
+
+    return posts;
   } catch (error) {
-    return fallbackImages.slice(0, limit).map(buildPost);
+    const posts = [];
+
+    fallbackImages.slice(0, limit).forEach((cat, index) => {
+      posts.push(buildPost(cat, index));
+    });
+
+    return posts;
   }
 }

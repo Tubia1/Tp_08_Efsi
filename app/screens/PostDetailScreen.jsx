@@ -18,7 +18,7 @@ export default function PostDetailScreen({ route }) {
 
   return (
     <SafeAreaView style={globalStyles.safeArea}>
-      <StatusBar style="dark" />
+      <StatusBar style="light" />
       <FlatList
         data={post.comments}
         keyExtractor={(item) => item.id}
@@ -55,7 +55,7 @@ export default function PostDetailScreen({ route }) {
 
 const styles = StyleSheet.create({
   content: {
-    backgroundColor: colors.background,
+    backgroundColor: colors.bgDark,
     paddingBottom: 24,
   },
   header: {
@@ -65,7 +65,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 10,
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: colors.border,
+    borderBottomColor: colors.borderDark,
+    backgroundColor: colors.bgCard,
   },
   avatar: {
     width: 38,
@@ -86,11 +87,13 @@ const styles = StyleSheet.create({
     width: '100%',
     aspectRatio: 1,
     resizeMode: 'cover',
-    backgroundColor: colors.lightGray,
+    backgroundColor: colors.borderDark,
   },
   body: {
     paddingHorizontal: 12,
     paddingTop: 8,
+    backgroundColor: colors.bgCard,
+    paddingBottom: 12,
   },
   likes: {
     color: colors.textPrimary,
@@ -112,5 +115,6 @@ const styles = StyleSheet.create({
   },
   commentWrapper: {
     paddingHorizontal: 12,
+    backgroundColor: colors.bgDark,
   },
 });

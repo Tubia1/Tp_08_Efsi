@@ -23,7 +23,7 @@ export default function FeedPost({ post, onOpenPost }) {
             <Text style={styles.location}>{post.location}</Text>
           </View>
         </View>
-        <Ionicons name="ellipsis-horizontal" size={22} color={colors.black} />
+        <Ionicons name="ellipsis-horizontal" size={22} color={colors.white} />
       </View>
 
       <Pressable onPress={() => onOpenPost(post)}>
@@ -38,7 +38,14 @@ export default function FeedPost({ post, onOpenPost }) {
       />
 
       <View style={styles.body}>
-        <Text style={styles.likes}>{likes.toLocaleString('es-AR')} Me gusta</Text>
+        <View style={styles.footerMeta}>
+          <Image source={{ uri: post.avatar }} style={styles.footerAvatar} />
+          <View style={styles.footerUser}>
+            <Text style={styles.username}>{post.username}</Text>
+            <Text style={styles.location}>{post.location}</Text>
+          </View>
+          <Text style={styles.likes}>{likes.toLocaleString('es-AR')} Me gusta</Text>
+        </View>
         <Text style={styles.caption}>
           <Text style={styles.username}>{post.username}</Text> {post.caption}
         </Text>
@@ -52,9 +59,11 @@ export default function FeedPost({ post, onOpenPost }) {
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: colors.background,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: colors.border,
+    backgroundColor: colors.bgCard,
+    borderRadius: 15,
+    overflow: 'hidden',
+    marginHorizontal: 12,
+    marginBottom: 18,
     paddingBottom: 12,
   },
   header: {
@@ -88,17 +97,30 @@ const styles = StyleSheet.create({
     width: '100%',
     aspectRatio: 1,
     resizeMode: 'cover',
-    backgroundColor: colors.lightGray,
+    backgroundColor: colors.borderDark,
   },
   body: {
     paddingHorizontal: 12,
     paddingTop: 8,
   },
+  footerMeta: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 8,
+  },
+  footerAvatar: {
+    width: 30,
+    height: 30,
+    borderRadius: 15,
+    marginRight: 9,
+  },
+  footerUser: {
+    flex: 1,
+  },
   likes: {
-    color: colors.textPrimary,
-    fontSize: 14,
+    color: colors.textSecondary,
+    fontSize: 13,
     fontWeight: '700',
-    marginBottom: 5,
   },
   caption: {
     color: colors.textPrimary,

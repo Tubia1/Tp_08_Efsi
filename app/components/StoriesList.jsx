@@ -8,12 +8,15 @@ const stories = [
     username: 'Tu historia',
     avatar: 'https://i.pravatar.cc/150?img=1',
   },
-  ...mockUsers.map((user) => ({
+];
+
+mockUsers.forEach((user) => {
+  stories.push({
     id: user.username,
     username: user.username,
     avatar: user.avatar,
-  })),
-];
+  });
+});
 
 function StoryItem({ item }) {
   return (
@@ -46,12 +49,12 @@ export default function StoriesList() {
 const styles = StyleSheet.create({
   container: {
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: colors.border,
-    backgroundColor: colors.background,
+    borderBottomColor: colors.borderDark,
+    backgroundColor: colors.bgDark,
   },
   content: {
-    paddingHorizontal: 10,
-    paddingVertical: 10,
+    paddingHorizontal: 14,
+    paddingBottom: 14,
   },
   story: {
     width: 76,
@@ -62,8 +65,8 @@ const styles = StyleSheet.create({
     width: 66,
     height: 66,
     borderRadius: 33,
-    borderWidth: 2,
-    borderColor: colors.gradientPink,
+    borderWidth: 3,
+    borderColor: colors.storyPurple,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -74,8 +77,8 @@ const styles = StyleSheet.create({
   },
   username: {
     marginTop: 5,
-    color: colors.textPrimary,
-    fontSize: 12,
+    color: colors.textSecondary,
+    fontSize: 13,
     maxWidth: 70,
   },
 });
