@@ -63,7 +63,16 @@ app/
 
 ## Diseno
 
-Se usaron capturas de referencia de Instagram movil: fondo blanco, texto negro, separadores grises suaves, barra superior tipo Instagram, iconografia similar e imagenes cuadradas.
+Se usaron como referencia dos disenos de Figma de la comunidad:
+
+- https://www.figma.com/community/file/1004033523744290376
+- https://www.figma.com/es-es/comunidad/file/1235135369163092252/instagram-web-ui-recreated
+
+La interfaz adapta patrones visuales de Instagram a una app movil: feed vertical, historias horizontales, tarjetas de publicacion, barra de acciones, perfil con estadisticas y grilla de imagenes.
+
+## Documentacion tecnica
+
+El desglose formal de la estructura `app/`, componentes, props, hooks, estado local/global y referencia de diseno esta disponible en [`DOCUMENTACION_TECNICA.md`](./DOCUMENTACION_TECNICA.md).
 
 ## Checklist
 
